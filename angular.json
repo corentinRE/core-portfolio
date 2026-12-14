@@ -30,7 +30,10 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "node_modules/@fontsource-variable/space-grotesk/wght.css",
+              "node_modules/@fontsource-variable/inter/wght.css",
+              "node_modules/@fontsource/ibm-plex-mono/400.css"
             ]
           },
           "configurations": {
