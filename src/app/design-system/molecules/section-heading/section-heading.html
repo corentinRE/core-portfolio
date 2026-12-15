@@ -1,0 +1,35 @@
+<div class="section-heading">
+
+  @if (eyebrow()) {
+    <p class="section-heading__eyebrow">
+      {{ eyebrow() }}
+    </p>
+  }
+
+  @switch (level()) {
+    @case ('h2') {
+      <h2
+        class="section-heading__title"
+        [attr.id]="headingId()"
+      >
+        {{ title() }}
+      </h2>
+    }
+
+    @case ('h3') {
+      <h3
+        class="section-heading__title"
+        [attr.id]="headingId()"
+      >
+        {{ title() }}
+      </h3>
+    }
+  }
+
+  @if (description()) {
+    <p class="section-heading__description">
+      {{ description() }}
+    </p>
+  }
+
+</div>
