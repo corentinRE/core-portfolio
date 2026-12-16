@@ -1,0 +1,21 @@
+<article class="service-card">
+
+  <span class="service-card__number" aria-hidden="true">
+    {{ number() }}
+  </span>
+
+  <h3 class="service-card__title">
+    {{ title() }}
+  </h3>
+
+  <p class="service-card__description">
+    {{ description() }}
+  </p>
+
+  @if (detail()) {
+    <p class="service-card__detail">
+      {{ detail() }}
+    </p>
+  }
+
+</article>
