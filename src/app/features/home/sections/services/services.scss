@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.services {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 5rem var(--ds-space-6);
+
+  border-top: 1px solid
+    color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-6);
+
+  margin-top: var(--ds-space-12);
+}
+
+@media (max-width: 720px) {
+  .services {
+    padding: var(--ds-space-12) var(--ds-space-4);
+  }
+
+  .services__grid {
+    grid-template-columns: 1fr;
+    gap: var(--ds-space-4);
+  }
+}
