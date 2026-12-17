@@ -1,0 +1,50 @@
+<article class="project-card">
+
+  <div
+    class="project-card__visual"
+    [class.project-card__visual--data]="project().visual === 'data'"
+    [class.project-card__visual--learning]="project().visual === 'learning'"
+    aria-hidden="true"
+  >
+    <span class="project-card__visual-kicker">
+      {{ project().visualSubtitle }}
+    </span>
+
+    <strong class="project-card__visual-title">
+      {{ project().visualLabel }}
+    </strong>
+
+    <span class="project-card__visual-tech">
+      {{ project().technologies[0] }}
+    </span>
+  </div>
+
+  <div class="project-card__content">
+
+    <p class="project-card__category">
+      {{ project().category }}
+    </p>
+
+    <h3 class="project-card__title">
+      {{ project().title }}
+    </h3>
+
+    <p class="project-card__description">
+      {{ project().description }}
+    </p>
+
+    <p class="project-card__contribution">
+      {{ project().contribution }}
+    </p>
+
+    <ul
+      class="project-card__technologies"
+      aria-label="Technologies du projet"
+    >
+      @for (technology of project().technologies; track technology) {
+        <li>{{ technology }}</li>
+      }
+    </ul>
+
+  </div>
+</article>

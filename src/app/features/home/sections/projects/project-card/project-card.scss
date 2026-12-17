@@ -1,0 +1,147 @@
+:host {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+
+  background: var(--color-surface);
+  border: 1px solid
+    color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: var(--ds-radius-lg);
+}
+
+/* Visuel éditorial */
+
+.project-card__visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ds-space-6);
+
+  min-height: 200px;
+  padding: var(--ds-space-6);
+
+  color: var(--color-text);
+  background: var(--color-surface-accent);
+}
+
+.project-card__visual::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -3rem;
+  bottom: -7rem;
+
+  width: 16rem;
+  aspect-ratio: 1;
+
+  border: 1px solid currentColor;
+  border-radius: 35% 65% 60% 40%;
+
+  opacity: 0.2;
+  transform: rotate(-20deg);
+}
+
+.project-card__visual--data {
+  color: var(--color-on-primary);
+  background: var(--color-text);
+}
+
+.project-card__visual--learning {
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 15%,
+    var(--color-surface)
+  );
+}
+
+.project-card__visual-kicker,
+.project-card__visual-tech {
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+
+.project-card__visual-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+/* Contenu de la carte */
+
+.project-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-6);
+}
+
+.project-card__category {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.project-card__title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.project-card__description {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.project-card__contribution {
+  margin: 0;
+  padding-top: var(--ds-space-4);
+
+  border-top: 1px solid
+    color-mix(in srgb, var(--color-text) 10%, transparent);
+
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.project-card__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+
+  margin: auto 0 0;
+  padding: var(--ds-space-4) 0 0;
+
+  list-style: none;
+
+  li {
+    padding: var(--ds-space-2);
+    border-radius: var(--ds-radius-sm);
+
+    background: var(--color-surface-accent);
+    color: var(--color-text);
+
+    font-family: var(--font-code);
+    font-size: 0.7rem;
+  }
+}
