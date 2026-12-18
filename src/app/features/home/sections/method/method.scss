@@ -1,0 +1,242 @@
+:host {
+  display: block;
+}
+
+.method {
+  border-top: 1px solid
+    color-mix(in srgb, var(--color-text) 10%, transparent);
+
+  background: linear-gradient(
+    125deg,
+    var(--color-background) 45%,
+    color-mix(
+      in srgb,
+      var(--color-primary) 7%,
+      var(--color-background)
+    )
+  );
+}
+
+.method__inner {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: clamp(5rem, 8vw, 8rem) var(--ds-space-6);
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(3rem, 7vw, 7rem);
+}
+
+/* Introduction */
+
+.method__intro {
+  position: sticky;
+  top: 4rem;
+}
+
+.method__eyebrow {
+  margin: 0 0 var(--ds-space-6);
+
+  color: var(--color-primary);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.method__heading {
+  margin: 0;
+
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+
+  span {
+    display: block;
+    color: var(--color-primary);
+  }
+}
+
+.method__lead {
+  max-width: 44ch;
+  margin: var(--ds-space-6) 0 0;
+
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.method__signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-4);
+
+  margin-top: var(--ds-space-12);
+
+  color: var(--color-primary);
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.method__signature-line {
+  width: min(100%, 220px);
+  height: 2px;
+  background: var(--color-primary);
+}
+
+/* Timeline */
+
+.method__timeline {
+  position: relative;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method__timeline::before {
+  content: '';
+  position: absolute;
+
+  top: 2rem;
+  bottom: 3rem;
+  left: 1.625rem;
+
+  width: 1px;
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 35%,
+    transparent
+  );
+}
+
+.method__step {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ds-space-6);
+
+  padding-bottom: var(--ds-space-12);
+}
+
+.method__step:last-child {
+  padding-bottom: 0;
+}
+
+.method__number {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 3.25rem;
+  height: 3.25rem;
+
+  color: var(--color-primary);
+  background: var(--color-background);
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+}
+
+.method__step:first-child .method__number {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+.method__step-content {
+  min-width: 0;
+  padding: 0 0 var(--ds-space-8);
+
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+.method__step:last-child .method__step-content {
+  border-bottom: 0;
+}
+
+.method__title {
+  margin: 0 0 var(--ds-space-4);
+
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.method__description {
+  margin: 0;
+
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.method__outcome {
+  margin: var(--ds-space-6) 0 0;
+  padding-left: var(--ds-space-4);
+
+  border-left: 2px solid var(--color-primary);
+
+  color: var(--color-text);
+  font-size: 0.875rem;
+  line-height: 1.6;
+
+  span {
+    display: block;
+    margin-bottom: var(--ds-space-1);
+
+    color: var(--color-primary);
+    font-family: var(--font-code);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .method__inner {
+    grid-template-columns: 1fr;
+    gap: var(--ds-space-12);
+  }
+
+  .method__intro {
+    position: static;
+  }
+
+  .method__lead {
+    max-width: 65ch;
+  }
+}
+
+@media (max-width: 600px) {
+  .method__inner {
+    padding: var(--ds-space-12) var(--ds-space-4);
+  }
+
+  .method__heading {
+    font-size: clamp(2.25rem, 9vw, 3rem);
+  }
+
+  .method__step {
+    gap: var(--ds-space-4);
+  }
+
+  .method__signature {
+    margin-top: var(--ds-space-8);
+  }
+}
