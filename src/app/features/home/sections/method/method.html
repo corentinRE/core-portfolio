@@ -1,0 +1,61 @@
+<section
+  id="methode"
+  class="method"
+  aria-labelledby="method-title"
+>
+  <div class="method__inner">
+
+    <!-- Présentation éditoriale -->
+
+    <div class="method__intro">
+      <p class="method__eyebrow">03 / MÉTHODE</p>
+
+      <h2 id="method-title" class="method__heading">
+        Un projet web, ça se construit
+        <span>ensemble.</span>
+      </h2>
+
+      <p class="method__lead">
+        De la première idée à sa mise en ligne,
+        une démarche structurée où chaque décision
+        a du sens.
+      </p>
+
+      <div class="method__signature" aria-hidden="true">
+        <span>CoRe. / PROCESS</span>
+        <span class="method__signature-line"></span>
+        <span>04 ÉTAPES · UNE DIRECTION CLAIRE</span>
+      </div>
+    </div>
+
+    <!-- Parcours de collaboration -->
+
+    <ol class="method__timeline">
+      @for (step of steps; track step.number) {
+        <li class="method__step">
+
+          <span class="method__number" aria-hidden="true">
+            {{ step.number }}
+          </span>
+
+          <div class="method__step-content">
+            <h3 class="method__title">
+              {{ step.title }}
+            </h3>
+
+            <p class="method__description">
+              {{ step.description }}
+            </p>
+
+            <p class="method__outcome">
+              <span>Objectif</span>
+              {{ step.outcome }}
+            </p>
+          </div>
+
+        </li>
+      }
+    </ol>
+
+  </div>
+</section>
