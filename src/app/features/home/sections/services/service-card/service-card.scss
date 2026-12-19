@@ -16,8 +16,8 @@
   border-radius: var(--ds-radius-lg);
 
   transition:
-    border-color 200ms ease,
-    transform 200ms ease;
+    border-color var(--ds-duration-normal) ease,
+    transform var(--ds-duration-normal) ease;
 }
 
 .service-card__number {
@@ -25,7 +25,7 @@
   color: var(--color-primary);
 
   font-family: var(--font-code);
-  font-size: 0.875rem;
+  font-size: var(--ds-text-sm);
 }
 
 .service-card__title {
@@ -40,7 +40,7 @@
 .service-card__description {
   margin: 0;
   color: var(--color-text-muted);
-  line-height: 1.7;
+  line-height: var(--ds-leading-relaxed);
 }
 
 .service-card__detail {
@@ -49,7 +49,7 @@
 
   color: var(--color-primary);
   font-family: var(--font-code);
-  font-size: 0.75rem;
+  font-size: var(--ds-text-xs);
   line-height: 1.6;
 }
 
