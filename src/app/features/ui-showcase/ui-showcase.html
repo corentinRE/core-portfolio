@@ -1,33 +1,223 @@
 <main class="showcase">
+
+  <!-- Présentation -->
+
   <header class="showcase__header">
     <p class="showcase__eyebrow">
-      Design System / Component Library
+      DESIGN SYSTEM / COMPONENT LIBRARY
     </p>
 
     <h1>CoRe UI.</h1>
+
     <p>
       Une bibliothèque de composants Angular
       réutilisables et accessibles.
     </p>
   </header>
-  <section class="showcase__panel" aria-labelledby="typography-title">
-  <h2 id="typography-title">Typography</h2>
 
-  <h3>Space Grotesk — Titres expressifs</h3>
+  <!-- FOUNDATIONS -->
 
-  <p>
-    Inter — Des interfaces claires,
-    modernes et accessibles.
-  </p>
+  <section class="showcase__section" aria-labelledby="foundations-title">
+    <p class="showcase__eyebrow">01 / FOUNDATIONS</p>
+    <h2 id="foundations-title">Les fondations du système.</h2>
 
-  <code>IBM Plex Mono — const designSystem = 'CoRe UI';</code>
-</section>
-  <section class="showcase__section">
-    <h2>Button</h2>
-    <p>Composant interactif avec plusieurs variantes.</p>
+    <!-- Colors -->
 
-    <div class="showcase__panel">
-      <h3>Variants</h3>
+    <section class="showcase__panel" id="colors">
+      <h3>Colors</h3>
+      <p class="showcase__description">
+        Couleurs sémantiques du thème CoRe.
+      </p>
+
+      <div class="showcase__palette">
+        @for (token of colors; track token.name) {
+          <div class="showcase__color">
+            <div
+              class="showcase__swatch"
+              [style.background-color]="'var(' + token.name + ')'"
+              aria-hidden="true"
+            ></div>
+
+            <strong>{{ token.label }}</strong>
+            <code>{{ token.name }}</code>
+            <span class="showcase__value">
+              {{ valueOf(token.name) }}
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Typography -->
+
+    <section class="showcase__panel" id="typography">
+      <h3>Typography</h3>
+      <p class="showcase__description">
+        Familles et tailles de texte du Design System.
+      </p>
+
+      <div class="showcase__font">
+        <span class="showcase__meta">
+          Space Grotesk / Heading
+        </span>
+        <p class="showcase__font-heading">
+          Build with purpose.
+        </p>
+      </div>
+
+      <div class="showcase__font">
+        <span class="showcase__meta">
+          Inter / Body
+        </span>
+        <p class="showcase__font-body">
+          Des interfaces claires, cohérentes et accessibles.
+        </p>
+      </div>
+
+      <div class="showcase__font">
+        <span class="showcase__meta">
+          IBM Plex Mono / Technical
+        </span>
+        <p class="showcase__font-code">
+          const designSystem = 'CoRe UI';
+        </p>
+      </div>
+
+      <h4>Type scale</h4>
+
+      <div class="showcase__type-scale">
+        @for (token of textSizes; track token.name) {
+          <div class="showcase__type-row">
+            <span class="showcase__meta">{{ token.label }}</span>
+
+            <span
+              class="showcase__type-preview"
+              [style.font-size]="'var(' + token.name + ')'"
+            >
+              Aa
+            </span>
+
+            <code>{{ token.name }}</code>
+
+            <span class="showcase__value">
+              {{ valueOf(token.name) }}
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Spacing -->
+
+    <section class="showcase__panel" id="spacing">
+      <h3>Spacing</h3>
+      <p class="showcase__description">
+        Échelle utilisée pour les marges, paddings et gaps.
+      </p>
+
+      <div class="showcase__spacing-list">
+        @for (token of spacings; track token.name) {
+          <div class="showcase__spacing-row">
+            <code>{{ token.name }}</code>
+
+            <div class="showcase__spacing-track">
+              <span
+                class="showcase__spacing-bar"
+                [style.width]="'var(' + token.name + ')'"
+              ></span>
+            </div>
+
+            <span class="showcase__value">
+              {{ valueOf(token.name) }}
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Radius and shadows -->
+
+    <section class="showcase__panel" id="effects">
+      <h3>Radius & Shadows</h3>
+      <p class="showcase__description">
+        Arrondis et niveaux d'élévation.
+      </p>
+
+      <h4>Border radius</h4>
+
+      <div class="showcase__effects-grid">
+        @for (token of radii; track token.name) {
+          <div class="showcase__effect">
+            <div
+              class="showcase__radius-preview"
+              [style.border-radius]="'var(' + token.name + ')'"
+              aria-hidden="true"
+            ></div>
+
+            <strong>{{ token.label }}</strong>
+            <code>{{ token.name }}</code>
+            <span class="showcase__value">
+              {{ valueOf(token.name) }}
+            </span>
+          </div>
+        }
+      </div>
+
+      <h4>Elevation</h4>
+
+      <div class="showcase__effects-grid">
+        @for (token of shadows; track token.name) {
+          <div class="showcase__effect">
+            <div
+              class="showcase__shadow-preview"
+              [style.box-shadow]="'var(' + token.name + ')'"
+              aria-hidden="true"
+            ></div>
+
+            <strong>{{ token.label }}</strong>
+            <code>{{ token.name }}</code>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Motion -->
+
+    <section class="showcase__panel" id="motion">
+      <h3>Motion</h3>
+      <p class="showcase__description">
+        Durées communes des transitions.
+      </p>
+
+      <div class="showcase__duration-list">
+        @for (token of durations; track token.name) {
+          <div class="showcase__duration">
+            <strong>{{ token.label }}</strong>
+            <code>{{ token.name }}</code>
+            <span class="showcase__value">
+              {{ valueOf(token.name) }}
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+  </section>
+
+  <!-- COMPONENTS -->
+
+  <section class="showcase__section" aria-labelledby="components-title">
+    <p class="showcase__eyebrow">02 / COMPONENTS</p>
+    <h2 id="components-title">Les composants.</h2>
+
+    <!-- Button -->
+
+    <section class="showcase__panel" aria-labelledby="button-title">
+      <h3 id="button-title">Button</h3>
+      <p class="showcase__description">
+        Bouton interactif avec plusieurs variantes et tailles.
+      </p>
+
+      <h4>Variants</h4>
 
       <div class="showcase__examples">
         <button coreButton type="button" variant="primary">
@@ -42,12 +232,10 @@
           Ghost
         </button>
       </div>
-    </div>
 
-    <div class="showcase__panel" id="button-sizes">
-      <h3>Sizes</h3>
+      <h4>Sizes</h4>
 
-      <div class="showcase__examples">
+      <div class="showcase__examples" id="button-sizes">
         <button coreButton type="button" size="sm">
           Small
         </button>
@@ -60,10 +248,8 @@
           Large
         </button>
       </div>
-    </div>
 
-    <div class="showcase__panel">
-      <h3>States</h3>
+      <h4>States</h4>
 
       <div class="showcase__examples">
         <button coreButton type="button" disabled>
@@ -74,27 +260,38 @@
           Navigation link
         </a>
       </div>
-    </div>
-  </section>
-  <section
-  class="showcase__section"
-  aria-labelledby="section-heading-demo"
->
-  <core-section-heading
-    eyebrow="02 / RÉALISATIONS"
-    title="Des projets, des solutions concrètes."
-    description="Découvrez mes réalisations et ma manière d'aborder chaque projet."
-    headingId="section-heading-demo"
-  />
+    </section>
 
-  <div class="showcase__panel">
-    <core-section-heading
-      eyebrow="À PROPOS"
-      title="Une approche centrée sur vos besoins."
-      description="De la conception au développement, chaque détail compte."
-      level="h3"
-      align="center"
-    />
-  </div>
-</section>
+    <!-- SectionHeading -->
+
+    <section
+      class="showcase__panel"
+      aria-labelledby="section-heading-title"
+    >
+      <h3 id="section-heading-title">SectionHeading</h3>
+      <p class="showcase__description">
+        Titre de section avec description et repère éditorial.
+      </p>
+
+      <div class="showcase__component-demo">
+        <core-section-heading
+          eyebrow="02 / RÉALISATIONS"
+          title="Des projets, des solutions concrètes."
+          description="Découvrez mes réalisations et ma manière d'aborder chaque projet."
+          headingId="section-heading-demo"
+        />
+      </div>
+
+      <div class="showcase__component-demo">
+        <core-section-heading
+          eyebrow="À PROPOS"
+          title="Une approche centrée sur vos besoins."
+          description="De la conception au développement, chaque détail compte."
+          level="h3"
+          align="center"
+        />
+      </div>
+    </section>
+  </section>
+
 </main>

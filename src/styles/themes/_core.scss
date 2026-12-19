@@ -1,15 +1,39 @@
+/* CoRe UI — CoRe Theme */
+
 :root {
-  /* Semantic colors */
+  /* Backgrounds */
   --color-background: var(--ds-neutral-50);
-  --color-surface: #ffffff;
-  --color-text: var(--ds-neutral-950);
-  --color-text-muted: #46534e;
-  --color-primary: var(--ds-green-600);
+  --color-surface: var(--ds-neutral-0);
   --color-surface-accent: var(--ds-mint-100);
-  --color-on-primary: #ffffff;
+
+  /* Text */
+  --color-text: var(--ds-neutral-950);
+  --color-text-muted: var(--ds-neutral-600);
+
+  /* Brand */
+  --color-primary: var(--ds-green-600);
+  --color-primary-hover: var(--ds-green-700);
+  --color-on-primary: var(--ds-neutral-0);
+
+  /* Borders */
+  --color-border: var(--ds-neutral-200);
+
+  --color-border-subtle: color-mix(
+    in srgb,
+    var(--color-text) 10%,
+    transparent
+  );
 
   /* Typography */
   --font-heading: 'Space Grotesk Variable', sans-serif;
   --font-body: 'Inter Variable', sans-serif;
   --font-code: 'IBM Plex Mono', monospace;
+
+  /* Elevation */
+  --shadow-surface: var(--ds-shadow-sm);
+  --shadow-floating: var(--ds-shadow-md);
+
+  /* Motion */
+  --duration-interactive: var(--ds-duration-fast);
+  --ease-interactive: var(--ds-ease-standard);
 }
