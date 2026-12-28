@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
+import { Container } from '../../../../design-system/layout/container/container';
 
 interface MethodStep {
   number: string;
@@ -12,6 +13,7 @@ interface MethodStep {
 
 @Component({
   selector: 'app-method',
+  imports: [Container],
   templateUrl: './method.html',
   styleUrl: './method.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

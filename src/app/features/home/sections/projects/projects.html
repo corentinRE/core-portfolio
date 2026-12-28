@@ -3,16 +3,20 @@
   class="projects"
   aria-labelledby="realisations-title"
 >
-  <core-section-heading
-    headingId="realisations-title"
-    eyebrow="02 / RÉALISATIONS"
-    title="Des projets, des solutions concrètes."
-    description="Découvrez une sélection de projets qui illustrent mon approche du développement web, de l'application métier à la valorisation des données."
-  />
+  <core-container class="projects__container">
 
-  <div class="projects__grid">
-    @for (project of projects; track project.id) {
-      <app-project-card [project]="project" />
-    }
-  </div>
+    <core-section-heading
+      headingId="realisations-title"
+      eyebrow="02 / RÉALISATIONS"
+      title="Des projets, des solutions concrètes."
+      description="Découvrez une sélection de projets qui illustrent mon approche du développement web, de l'application métier à la valorisation des données."
+    />
+
+    <div class="projects__grid">
+      @for (project of projects; track project.id) {
+        <app-project-card [project]="project" />
+      }
+    </div>
+
+  </core-container>
 </section>

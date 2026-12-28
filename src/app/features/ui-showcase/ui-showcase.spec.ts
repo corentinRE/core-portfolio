@@ -28,6 +28,9 @@ describe('UiShowcase', () => {
 
   expect(element.querySelectorAll('[coreButton]').length).toBe(8);
   expect(element.querySelectorAll('core-section-heading').length).toBe(2);
+  expect(
+  element.querySelector('core-container .showcase__container-content')
+).not.toBeNull();
 });
 
   it('should create', () => {

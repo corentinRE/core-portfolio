@@ -5,11 +5,12 @@ import {
 
 import { SectionHeading } from '../../../../design-system/molecules/section-heading/section-heading';
 import { ProjectCard } from './project-card/project-card';
+import { Container } from '../../../../design-system/layout/container/container';
 import type { PortfolioProject } from './project-card/portfolio-project';
 
 @Component({
   selector: 'app-projects',
-  imports: [SectionHeading, ProjectCard],
+  imports: [SectionHeading, ProjectCard, Container],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

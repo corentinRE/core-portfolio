@@ -26,5 +26,28 @@ describe('CoRe Portfolio Hero', () => {
     expect(links[1].getAttribute('href'))
       .toBe('#realisations');
   });
+  it('utilise Container pour structurer le Hero', () => {
+  const fixture = TestBed.createComponent(Hero);
+  fixture.detectChanges();
+
+  const element = fixture.nativeElement as HTMLElement;
+
+  const section = element.querySelector('#accueil');
+  const container = section?.querySelector('core-container');
+
+  expect(container).not.toBeNull();
+
+  expect(
+    container?.querySelector('.hero__content')
+  ).not.toBeNull();
+
+  expect(
+    container?.querySelector('.hero__visual')
+  ).not.toBeNull();
+
+  expect(
+    container?.querySelectorAll('a[coreButton]').length
+  ).toBe(2);
+});
 
 });
