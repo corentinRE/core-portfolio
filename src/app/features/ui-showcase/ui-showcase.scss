@@ -273,3 +273,23 @@
     }
   }
 }
+/* Container demo */
+
+.showcase__container-viewport {
+  padding-block: var(--ds-space-6);
+  background: var(--color-surface-accent);
+  border-radius: var(--ds-radius-md);
+}
+
+.showcase__container-content {
+  padding: var(--ds-space-4);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-primary);
+  border-radius: var(--ds-radius-sm);
+
+  p {
+    margin: var(--ds-space-2) 0 0;
+    color: var(--color-text-muted);
+    line-height: var(--ds-leading-relaxed);
+  }
+}

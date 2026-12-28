@@ -2,14 +2,14 @@
   display: block;
 }
 
-.services {
-  max-width: 76rem;
-  margin-inline: auto;
-  padding: 5rem var(--ds-space-6);
+/* Container gère déjà la largeur et les marges latérales */
 
-  border-top: 1px solid
-    color-mix(in srgb, var(--color-text) 10%, transparent);
+.services__container {
+  padding-block: 5rem;
+  border-top: 1px solid var(--color-border-subtle);
 }
+
+/* Grille spécifique à Services */
 
 .services__grid {
   display: grid;
@@ -20,8 +20,9 @@
 }
 
 @media (max-width: 720px) {
-  .services {
-    padding: var(--ds-space-12) var(--ds-space-4);
+  .services__container {
+    padding-block: var(--ds-space-12);
+    padding-inline: var(--ds-space-4);
   }
 
   .services__grid {

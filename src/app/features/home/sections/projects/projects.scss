@@ -2,14 +2,14 @@
   display: block;
 }
 
-.projects {
-  max-width: 76rem;
-  margin-inline: auto;
-  padding: 5rem var(--ds-space-6);
+/* Espacements propres à la section */
 
-  border-top: 1px solid
-    color-mix(in srgb, var(--color-text) 10%, transparent);
+.projects__container {
+  padding-block: 5rem;
+  border-top: 1px solid var(--color-border-subtle);
 }
+
+/* Grille des projets */
 
 .projects__grid {
   display: grid;
@@ -18,15 +18,19 @@
   margin-top: var(--ds-space-12);
 }
 
+/* Tablette : 2 colonnes */
+
 @media (max-width: 1000px) {
   .projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* Mobile : 1 colonne */
+
 @media (max-width: 700px) {
-  .projects {
-    padding: var(--ds-space-12) var(--ds-space-4);
+  .projects__container {
+    padding-block: var(--ds-space-12);
   }
 
   .projects__grid {

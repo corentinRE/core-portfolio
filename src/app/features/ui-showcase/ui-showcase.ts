@@ -9,7 +9,7 @@ import {
 
 import { Button } from '../../design-system/atoms/button/button';
 import { SectionHeading } from '../../design-system/molecules/section-heading/section-heading';
-
+import { Container } from '../../design-system/layout/container/container';
 interface TokenExample {
   label: string;
   name: string;
@@ -17,7 +17,7 @@ interface TokenExample {
 
 @Component({
   selector: 'app-ui-showcase',
-  imports: [Button, SectionHeading],
+  imports: [Button, SectionHeading, Container],
   templateUrl: './ui-showcase.html',
   styleUrl: './ui-showcase.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -18,4 +18,20 @@ describe('Method', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  it('utilise Container pour afficher la timeline', () => {
+  const element = fixture.nativeElement as HTMLElement;
+
+  const section = element.querySelector('#methode');
+  const container = section?.querySelector('core-container');
+
+  expect(container).not.toBeNull();
+
+  expect(
+    container?.querySelector('#method-title')
+  ).not.toBeNull();
+
+  expect(
+    container?.querySelectorAll('.method__step').length
+  ).toBe(4);
+});
 });
