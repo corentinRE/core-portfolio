@@ -76,6 +76,34 @@
           "builder": "@angular/build:unit-test"
         }
       }
+    },
+    "core-ui": {
+      "projectType": "library",
+      "root": "design-system",
+      "sourceRoot": "design-system",
+      "prefix": "core",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "design-system/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "design-system/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }
