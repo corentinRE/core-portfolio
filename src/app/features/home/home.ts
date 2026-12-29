@@ -4,7 +4,7 @@ import {
 } from '@angular/core';
 
 import { Hero } from './sections/hero/hero';
-import { SectionHeading } from '../../design-system/molecules/section-heading/section-heading';
+import { SectionHeading } from 'core-ui';
 import { Services } from './sections/services/services';
 import { Projects } from './sections/projects/projects';
 import { Method } from './sections/method/method';

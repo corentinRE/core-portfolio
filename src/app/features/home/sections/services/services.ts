@@ -3,9 +3,9 @@ import {
   Component,
 } from '@angular/core';
 
-import { SectionHeading } from '../../../../design-system/molecules/section-heading/section-heading';
+import { SectionHeading } from 'core-ui';
 import { ServiceCard } from './service-card/service-card';
-import { Container } from '../../../../design-system/layout/container/container';
+import { Container } from 'core-ui';
 
 @Component({
   selector: 'app-services',

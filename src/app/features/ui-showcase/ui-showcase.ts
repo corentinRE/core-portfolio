@@ -7,9 +7,9 @@ import {
   signal,
 } from '@angular/core';
 
-import { Button } from '../../design-system/atoms/button/button';
-import { SectionHeading } from '../../design-system/molecules/section-heading/section-heading';
-import { Container } from '../../design-system/layout/container/container';
+import { Button } from 'core-ui';
+import { SectionHeading } from 'core-ui';
+import { Container } from 'core-ui';
 interface TokenExample {
   label: string;
   name: string;

@@ -3,9 +3,9 @@ import {
   Component,
 } from '@angular/core';
 
-import { SectionHeading } from '../../../../design-system/molecules/section-heading/section-heading';
+import { SectionHeading } from 'core-ui';
 import { ProjectCard } from './project-card/project-card';
-import { Container } from '../../../../design-system/layout/container/container';
+import { Container } from 'core-ui';
 import type { PortfolioProject } from './project-card/portfolio-project';
 
 @Component({

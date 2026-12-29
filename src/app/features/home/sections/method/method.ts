@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import { Container } from '../../../../design-system/layout/container/container';
+import { Container } from 'core-ui';
 
 interface MethodStep {
   number: string;

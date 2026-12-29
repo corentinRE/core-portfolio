@@ -3,8 +3,8 @@ import {
   Component,
 } from '@angular/core';
 
-import { Button } from '../../../../design-system/atoms/button/button';
-import { Container } from '../../../../design-system/layout/container/container';
+import { Button } from 'core-ui';
+import { Container } from 'core-ui';
 
 @Component({
   selector: 'app-hero',
