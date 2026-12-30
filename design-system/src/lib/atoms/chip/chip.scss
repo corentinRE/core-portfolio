@@ -1,0 +1,33 @@
+:host {
+  display: inline-flex;
+}
+button {
+  border: 1px solid var(--color-border, #dce4df);
+  background: var(--color-surface, white);
+  color: var(--color-text-muted, #46534e);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0.375rem 0.875rem;
+  font: 500 0.875rem/1.35 var(--font-body, sans-serif);
+}
+button[aria-pressed='true'] {
+  background: var(--ds-green-700, #0f6253);
+  color: #fff;
+  border-color: transparent;
+}
+button:focus-visible {
+  outline: 2px solid var(--ds-green-600, #137a68);
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+button:hover:enabled {
+  border-color: var(--ds-green-700, #0f6253);
+}

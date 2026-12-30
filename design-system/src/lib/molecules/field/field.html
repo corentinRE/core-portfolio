@@ -1,0 +1,8 @@
+<label>
+  <span class="caption">{{ label() }}</span>
+  <ng-content />
+</label>
+@if (hint()) {
+  <span class="hint" [id]="hintId">{{ hint() }}</span>
+}
+<span class="error" [id]="errorId" aria-live="polite">{{ error() }}</span>

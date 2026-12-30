@@ -1,0 +1,11 @@
+:host {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ui-gap, var(--ds-space-4, 1rem));
+}
+:host([data-row='true']) {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}

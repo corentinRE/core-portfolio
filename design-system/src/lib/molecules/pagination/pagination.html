@@ -1,0 +1,54 @@
+<nav [attr.aria-label]="label()">
+  <button
+    type="button"
+    aria-label="Page précédente"
+    [disabled]="current() === 1"
+    (click)="page.set(current() - 1)"
+  >
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m15 6-6 6 6 6" />
+    </svg>
+  </button>
+  @for (number of visible(); track number) {
+    <button
+      type="button"
+      class="number"
+      [attr.aria-label]="'Page ' + number + ' sur ' + total()"
+      [attr.aria-current]="number === current() ? 'page' : null"
+      (click)="page.set(number)"
+    >
+      {{ number }}
+    </button>
+  }
+  <span aria-live="polite" aria-atomic="true">Page {{ current() }} sur {{ total() }}</span>
+  <button
+    type="button"
+    aria-label="Page suivante"
+    [disabled]="current() === total()"
+    (click)="page.set(current() + 1)"
+  >
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m9 6 6 6-6 6" />
+    </svg>
+  </button>
+</nav>

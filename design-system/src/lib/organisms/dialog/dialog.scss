@@ -1,0 +1,43 @@
+dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ds-neutral-950, #17211f);
+  background: var(--ds-neutral-0, #fff);
+  border: 1px solid var(--ds-neutral-200, #dce4df);
+  border-radius: var(--ds-radius-lg, 1.25rem);
+  box-shadow: var(--ds-shadow-lg, 0 24px 60px rgb(23 33 31 / 16%));
+  overflow-wrap: anywhere;
+}
+
+dialog::backdrop {
+  background: rgb(12 27 24 / 50%);
+}
+
+header {
+  padding: 1rem 1rem 0.75rem var(--ds-space-6, 1.5rem);
+}
+
+h2 {
+  margin: 0;
+  font-size: var(--ds-text-xl, 1.25rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+button[coreUiButton] {
+  flex: none;
+  padding: 0;
+  width: 2.5rem;
+  min-height: 2.5rem;
+  border-radius: 50%;
+}
+
+.body {
+  padding: 0 var(--ds-space-6, 1.5rem) var(--ds-space-6, 1.5rem);
+}

@@ -1,0 +1,55 @@
+<core-ui-box>
+  <core-ui-stack gap="1.1rem">
+    <core-ui-field label="Nom du projet" [error]="project.name().trim() ? '' : 'Saisis un nom.'">
+      <input
+        coreUiInput
+        #projectName
+        [value]="project.name()"
+        maxlength="40"
+        (input)="project.name.set(projectName.value)"
+        required
+      />
+    </core-ui-field>
+    <core-ui-grid minColumn="11rem" gap="1rem">
+      <core-ui-dropdown label="Type de projet" [options]="project.types" [(value)]="project.type" />
+      <core-ui-field label="Statut">
+        <select
+          coreUiSelect
+          #state
+          [value]="project.status()"
+          (change)="project.status.set(state.value)"
+        >
+          <option>En ligne</option>
+          <option>En cours</option>
+          <option>Archivé</option>
+        </select>
+      </core-ui-field>
+    </core-ui-grid>
+    <core-ui-field label="Description">
+      <textarea
+        coreUiTextarea
+        rows="3"
+        maxlength="160"
+        #desc
+        [value]="project.description()"
+        (input)="project.description.set(desc.value)"
+      ></textarea>
+    </core-ui-field>
+    <core-ui-stack row gap=".5rem" justify="end">
+      <button coreUiButton variant="ghost" type="button" (click)="project.reset()">
+        Réinitialiser
+      </button>
+      <button
+        coreUiButton
+        type="button"
+        [disabled]="!project.name().trim()"
+        (click)="project.details.set(true)"
+      >
+        Aperçu
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </svg>
+      </button>
+    </core-ui-stack>
+  </core-ui-stack>
+</core-ui-box>

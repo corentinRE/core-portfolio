@@ -1,0 +1,6 @@
+@use '../../foundations/styles/control';
+@include control.field;
+:host {
+  min-block-size: 7rem;
+  resize: vertical;
+}

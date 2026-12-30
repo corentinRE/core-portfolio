@@ -1,0 +1,52 @@
+<label [for]="id" [id]="id + '-label'">{{ label() }}</label>
+<div class="field">
+  <input
+    #field
+    coreUiInput
+    type="text"
+    role="combobox"
+    autocomplete="off"
+    spellcheck="false"
+    aria-autocomplete="list"
+    [id]="id"
+    [disabled]="disabled()"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="expanded() ? id + '-list' : null"
+    [attr.aria-activedescendant]="expanded() && active() >= 0 ? id + '-' + active() : null"
+    [placeholder]="(expanded() && selected()?.label) || placeholder()"
+    [value]="query() ?? selected()?.label ?? ''"
+    (focus)="selectText($event)"
+    (click)="open()"
+    (input)="query.set(field.value)"
+    (keydown)="onKey($event)"
+    (blur)="query.set(null)"
+  />
+  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></svg>
+</div>
+@if (expanded()) {
+  <div class="panel">
+    <div #menu role="listbox" [id]="id + '-list'" [attr.aria-labelledby]="id + '-label'">
+      @for (item of filtered(); track item.value; let i = $index) {
+        <div
+          role="option"
+          [id]="id + '-' + i"
+          [attr.aria-disabled]="item.disabled ?? false"
+          [attr.aria-selected]="item.value === value()"
+          [class.active]="i === active()"
+          (mousedown)="$event.preventDefault()"
+          (click)="choose(item)"
+        >
+          {{ item.label }}
+          @if (item.value === value()) {
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="m4 10 4 4 8-8" />
+            </svg>
+          }
+        </div>
+      }
+    </div>
+    @if (!filtered().length) {
+      <div role="status">Aucune option trouvée</div>
+    }
+  </div>
+}

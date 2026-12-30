@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 1em;
+  border-radius: var(--ds-radius-sm, 0.5rem);
+  background: var(--ds-neutral-100, #edf1ed);
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :host:after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent 20%, #fff9, transparent 80%);
+    animation: sweep 1.6s ease-in-out infinite;
+  }
+  @keyframes sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+}

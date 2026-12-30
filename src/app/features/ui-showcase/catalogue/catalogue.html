@@ -1,0 +1,85 @@
+<p class="eyebrow">01 / COMPOSANTS</p>
+<div class="top">
+  <h2>Catalogue<span>.</span></h2>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.8" />
+      <path d="m16 16 5 5" />
+    </svg>
+    <input
+      type="search"
+      aria-label="Rechercher un composant"
+      placeholder="Rechercher un composant"
+      #q
+      [value]="query()"
+      (input)="query.set(q.value)"
+    />
+  </label>
+</div>
+<div class="filters" role="group" aria-label="Catégories">
+  @for (g of groups; track g) {
+    <button type="button" [attr.aria-pressed]="group() === g" (click)="group.set(g)">
+      {{ g }}
+    </button>
+  }
+</div>
+@for (block of filtered(); track block.layer) {
+  <section class="group" [attr.data-layer]="block.layer">
+    <h3 class="eyebrow">{{ block.layer }}</h3>
+    <div class="samples">
+      @for (item of block.items; track item.component) {
+        <article>
+          <div class="heading">
+            <h4>{{ item.title }}</h4>
+            <button
+              class="source"
+              type="button"
+              [attr.aria-label]="'Code de la démo ' + item.title"
+              (click)="code.set(item); copyLabel.set('Copier')"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+              </svg>
+              Code
+            </button>
+          </div>
+
+          <ng-container *ngComponentOutlet="item.component" />
+        </article>
+      }
+    </div>
+  </section>
+} @empty {
+  <core-ui-box role="status"
+    >Aucun exemple trouvé.
+    <button coreUiButton variant="ghost" type="button" (click)="query.set(''); group.set('Tout')">
+      Tout afficher
+    </button>
+  </core-ui-box>
+}
+<core-ui-dialog [heading]="project.name().trim() || 'Sans titre'" [(open)]="project.details">
+  <core-ui-stack>
+    <app-demo-landscape />
+    <core-ui-text variant="label" tone="accent"
+      >{{ project.typeName() }} · {{ project.status() }}</core-ui-text
+    >
+    <core-ui-text>{{ project.description() }}</core-ui-text>
+    <button coreUiButton type="button" (click)="project.details.set(false)">Fermer l’aperçu</button>
+  </core-ui-stack>
+</core-ui-dialog>
+<core-ui-dialog
+  [heading]="code()?.title || 'Code'"
+  [open]="code() !== null"
+  (openChange)="!$event && code.set(null)"
+>
+  @if (code(); as example) {
+    <core-ui-stack>
+      <core-ui-text variant="caption"
+        >Ajoute ces classes aux imports de ton composant Angular.</core-ui-text
+      >
+      <pre tabindex="0" #snippet>
+import {{ '{' }} {{ example.imports }} {{ '}' }} from 'core-ui';{{ '\n\n' }}{{ example.code }}</pre>
+      <button type="button" coreUiButton (click)="copy(snippet)">{{ copyLabel() }}</button>
+    </core-ui-stack>
+  }
+</core-ui-dialog>

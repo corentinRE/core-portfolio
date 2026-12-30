@@ -1,0 +1,5 @@
+@if (src() && failed() !== src()) {
+  <img [src]="src()" alt="" (error)="failed.set(src())" />
+} @else {
+  {{ initials() }}
+}

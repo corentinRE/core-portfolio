@@ -1,0 +1,5 @@
+@use '../../foundations/styles/control';
+@include control.field;
+:host(:not(:disabled)) {
+  cursor: pointer;
+}

@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+[role='tablist'] {
+  display: flex;
+  gap: var(--ds-space-2, 0.5rem);
+  box-shadow: inset 0 -1px var(--ds-neutral-200, #dce4df);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  border-radius: var(--ds-radius-sm, 0.5rem) var(--ds-radius-sm, 0.5rem) 0 0;
+  color: var(--ds-neutral-600, #46534e);
+  cursor: pointer;
+  min-height: 2.75rem;
+  padding: var(--ds-space-2, 0.5rem) var(--ds-space-3, 0.75rem);
+  font: inherit;
+  font-size: var(--ds-text-sm, 0.875rem);
+  font-weight: var(--ds-weight-semibold, 600);
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--ds-neutral-50, #f7f7f3);
+}
+
+button[aria-selected='true'] {
+  border-color: currentColor;
+  color: var(--ds-green-700, #0f6253);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--ds-green-600, #137a68);
+  outline-offset: -3px;
+}

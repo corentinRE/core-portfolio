@@ -1,0 +1,11 @@
+@use '../../foundations/styles/control';
+@include control.focus;
+:host {
+  display: block;
+  min-inline-size: 0;
+  inline-size: 100%;
+  block-size: 2rem;
+  margin: 0;
+  accent-color: var(--ds-green-700, #0f6253);
+  cursor: pointer;
+}

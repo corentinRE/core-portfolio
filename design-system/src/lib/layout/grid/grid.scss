@@ -1,0 +1,6 @@
+:host {
+  display: grid;
+  min-width: 0;
+  gap: var(--ui-gap, var(--ds-space-6, 1.5rem));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ui-column, 17rem)), 1fr));
+}

@@ -1,0 +1,20 @@
+@use '../../foundations/styles/tones';
+@include tones.feedback;
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.675rem;
+  font: 600 0.78rem/1.45 var(--font-body, sans-serif);
+  border-radius: 999px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+:host([data-dot='true'])::before {
+  content: '';
+  flex: none;
+  width: 0.42rem;
+  height: 0.42rem;
+  background: currentColor;
+  border-radius: 50%;
+}

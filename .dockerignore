@@ -1,0 +1,16 @@
+node_modules
+dist
+.angular
+.git
+.github
+coverage
+*.log
+.env*
+.npmrc
+.ssh
+.aws
+.codex
+*.zip
+
+*.tar
+*.patch

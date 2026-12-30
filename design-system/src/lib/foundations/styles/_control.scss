@@ -1,0 +1,45 @@
+@mixin focus {
+  :host(:focus-visible) {
+    outline: 3px solid var(--ui-focus, var(--ds-green-600, #137a68));
+    outline-offset: 3px;
+  }
+  :host(:disabled) {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin field {
+  @include focus;
+  :host {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    padding: 0.6875rem var(--ds-space-3, 0.75rem);
+    font: inherit;
+    font-size: var(--ds-text-base, 1rem);
+    line-height: 1.35;
+    color: var(--ds-neutral-950, #17211f);
+    background-color: var(--ds-neutral-0, #fff);
+    border: 1px solid var(--ui-border, #7e8d86);
+    border-radius: var(--ds-radius-sm, 0.5rem);
+  }
+  :host(:hover:not(:disabled)),
+  :host(:focus) {
+    border-color: var(--ds-green-600, #137a68);
+  }
+  :host(:disabled) {
+    background-color: var(--ds-neutral-100, #edf1ed);
+  }
+  :host([aria-invalid='true']),
+  :host(.ng-invalid.ng-touched),
+  :host(:user-invalid) {
+    border-color: var(--ui-danger, #a52b23);
+  }
+  :host::placeholder {
+    color: var(--ds-neutral-600, #46534e);
+    opacity: 1;
+  }
+}

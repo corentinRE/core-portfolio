@@ -1,0 +1,21 @@
+<core-ui-box
+  ><core-ui-stack>
+    @if (loading()) {
+      <core-ui-skeleton style="width: 65%" /><core-ui-skeleton /><core-ui-skeleton
+        style="width: 85%"
+      />
+    } @else {
+      <core-ui-notice [(visible)]="notice" heading="Modifications enregistrées" dismissible
+        >Le projet est à jour.</core-ui-notice
+      >
+      @if (!notice()) {
+        <button coreUiButton type="button" variant="ghost" (click)="notice.set(true)">
+          Réafficher le message
+        </button>
+      }
+      <core-ui-notice tone="warning">La galerie contient des images non publiées.</core-ui-notice>
+    }
+    <core-ui-field label="Simuler le chargement"
+      ><input type="checkbox" coreUiSwitch [checked]="loading()" (change)="loading.set(!loading())"
+    /></core-ui-field> </core-ui-stack
+></core-ui-box>

@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "check:atomic": "node tools/check-atomic.mjs"
   },
   "private": true,
   "packageManager": "npm@11.11.1",

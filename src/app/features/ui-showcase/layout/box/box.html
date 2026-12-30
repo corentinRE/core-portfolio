@@ -1,0 +1,12 @@
+<core-ui-box
+  ><core-ui-grid minColumn="10rem" gap=".875rem">
+    @for (t of tones; track t) {
+      <core-ui-box [tone]="t" [dashed]="$last">
+        <core-ui-stack gap=".5rem"
+          ><core-ui-text variant="label">0{{ $index + 1 }}</core-ui-text
+          ><core-ui-text variant="title">{{ t }}</core-ui-text></core-ui-stack
+        >
+      </core-ui-box>
+    }
+  </core-ui-grid></core-ui-box
+>

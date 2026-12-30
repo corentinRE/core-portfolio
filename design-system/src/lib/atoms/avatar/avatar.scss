@@ -1,0 +1,26 @@
+:host {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--ds-mint-100, #e6f2ed);
+  color: var(--ds-green-700, #0f6253);
+  font: 700 0.875rem/1 var(--font-heading, sans-serif);
+  width: 2.75rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+:host([data-size='sm']) {
+  width: 2rem;
+  font-size: 0.72rem;
+}
+:host([data-size='lg']) {
+  width: 4rem;
+  font-size: 1.3rem;
+}
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

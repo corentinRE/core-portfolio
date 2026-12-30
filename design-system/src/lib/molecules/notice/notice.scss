@@ -1,0 +1,42 @@
+@use '../../foundations/styles/tones';
+@include tones.feedback;
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--ds-radius-md, 0.75rem);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+:host([hidden]) {
+  display: none;
+}
+div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+svg {
+  flex: none;
+  margin-top: 0.09rem;
+}
+strong {
+  display: block;
+  margin-bottom: 0.125rem;
+}
+button {
+  color: inherit;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.3rem;
+}
+button:hover {
+  background: #0001;
+}

@@ -1,0 +1,22 @@
+@mixin feedback {
+  :host {
+    background: var(--color-surface-accent, #e6f2ed);
+    color: var(--ds-green-700, #0f6253);
+  }
+  :host([data-tone='neutral']) {
+    background: var(--ds-neutral-100, #edf1ed);
+    color: var(--color-text-muted, #46534e);
+  }
+  :host([data-tone='info']) {
+    background: #e7f1ff;
+    color: #214f83;
+  }
+  :host([data-tone='warning']) {
+    background: #fff2ce;
+    color: #764200;
+  }
+  :host([data-tone='danger']) {
+    background: #ffe9e7;
+    color: #922c28;
+  }
+}

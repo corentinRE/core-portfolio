@@ -1,0 +1,11 @@
+<core-ui-box
+  ><core-ui-stack>
+    <core-ui-tabs label="Informations">
+      <core-ui-tab label="Projets"
+        ><core-ui-text variant="title">{{ projects[page() - 1] }}</core-ui-text></core-ui-tab
+      >
+      <core-ui-tab label="Équipe">Corentin Remy · Développement</core-ui-tab>
+      <core-ui-tab label="Accès">Lecture seule</core-ui-tab>
+    </core-ui-tabs>
+    <core-ui-pagination [pages]="projects.length" [(page)]="page" /> </core-ui-stack
+></core-ui-box>

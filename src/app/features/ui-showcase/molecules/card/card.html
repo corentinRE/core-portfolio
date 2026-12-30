@@ -1,0 +1,40 @@
+<core-ui-card variant="raised">
+  <div cardMedia class="cover">
+    <app-demo-landscape />
+    <button
+      class="heart"
+      type="button"
+      aria-label="Favori"
+      [attr.aria-pressed]="project.favorite()"
+      (click)="project.favorite.set(!project.favorite())"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21 3.8 13C-1 7.5 5 1 10 5.2l2 2 2-2c5-4.2 11 2.3 6.2 7.8Z" />
+      </svg>
+    </button>
+  </div>
+  <core-ui-stack gap=".55rem">
+    <core-ui-stack row justify="space-between" gap=".5rem">
+      <core-ui-text variant="label" tone="accent">{{ project.typeName() }}</core-ui-text>
+      <core-ui-badge
+        dot
+        [tone]="
+          project.status() === 'En ligne'
+            ? 'success'
+            : project.status() === 'En cours'
+              ? 'warning'
+              : 'neutral'
+        "
+        >{{ project.status() }}</core-ui-badge
+      >
+    </core-ui-stack>
+    <h4>{{ project.name().trim() || 'Sans titre' }}</h4>
+    <core-ui-text tone="muted">{{ project.description() }}</core-ui-text>
+  </core-ui-stack>
+  <core-ui-avatar cardActions name="Corentin Remy" size="sm" />
+  <strong cardActions>Corentin Remy</strong>
+  <button cardActions class="details-link" type="button" (click)="project.details.set(true)">
+    Détails
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+  </button>
+</core-ui-card>

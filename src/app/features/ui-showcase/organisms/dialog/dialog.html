@@ -1,0 +1,10 @@
+<core-ui-box
+  ><core-ui-stack>
+    <core-ui-text variant="label" tone="accent">Aperçu du projet</core-ui-text>
+    <core-ui-text variant="title">{{ project.name().trim() || 'Sans titre' }}</core-ui-text>
+    <core-ui-text tone="muted">{{ project.description() }}</core-ui-text>
+    <button coreUiButton type="button" variant="secondary" (click)="project.details.set(true)">
+      Ouvrir le dialogue
+    </button>
+  </core-ui-stack></core-ui-box
+>

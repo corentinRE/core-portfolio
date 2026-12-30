@@ -1,0 +1,46 @@
+<label
+  class="drop"
+  [class.over]="dragging() && !disabled()"
+  [class.disabled]="disabled()"
+  (dragover)="dragOver($event)"
+  (dragleave)="dragging.set(false)"
+  (drop)="drop($event)"
+>
+  <input
+    #picker
+    type="file"
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [disabled]="disabled()"
+    [attr.aria-labelledby]="id + '-label'"
+    [attr.aria-describedby]="id + '-help' + (errors().length ? ' ' + id + '-errors' : '')"
+    (change)="add(picker.files); picker.value = ''"
+  />
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M12 16V3m-5 5 5-5 5 5M4 14v4a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-4" />
+  </svg>
+  <strong [id]="id + '-label'">{{ label() }}</strong>
+  <span [id]="id + '-help'">
+    <span>Glissez ici ou <b>parcourez vos fichiers</b></span>
+    @if (types().length || maxBytes() > 0) {
+      <small>
+        {{ types().join(', ') }}
+        @if (maxBytes() > 0) {
+          {{ types().length ? ' · ' : '' }}{{ size(maxBytes()) }} max. par fichier
+        }
+      </small>
+    }
+  </span>
+</label>
+@if (errors().length) {
+  <core-ui-notice tone="danger" [id]="id + '-errors'">
+    @for (error of errors(); track $index) {
+      <p>{{ error }}</p>
+    }
+  </core-ui-notice>
+}
+<core-ui-selected-files
+  [files]="files()"
+  [disabled]="disabled()"
+  (removeAt)="remove($event, picker)"
+/>

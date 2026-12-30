@@ -1,0 +1,23 @@
+<core-ui-box
+  ><core-ui-stack>
+    <label><input type="checkbox" coreUiSwitch checked /> Recevoir les notifications</label>
+    <core-ui-stack row>
+      <label><input coreUiCheck type="radio" name="frequency" checked /> Chaque jour</label>
+      <label><input coreUiCheck type="radio" name="frequency" /> Chaque semaine</label>
+    </core-ui-stack>
+    <label
+      ><input type="checkbox" coreUiCheck [checked]="muted()" (change)="muted.set(!muted())" />
+      Couper le son</label
+    >
+    <core-ui-divider />
+    <core-ui-progress label="Volume" [value]="muted() ? 0 : progress()" />
+    <input
+      type="range"
+      aria-label="Volume"
+      coreUiRange
+      [disabled]="muted()"
+      [value]="progress()"
+      #vol
+      (input)="progress.set(vol.valueAsNumber)"
+    /> </core-ui-stack
+></core-ui-box>

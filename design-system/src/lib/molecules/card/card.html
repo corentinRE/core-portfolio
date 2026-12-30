@@ -1,0 +1,7 @@
+<div class="frame" [class.horizontal]="horizontal()">
+  <div class="media"><ng-content select="[cardMedia]" /></div>
+  <div class="body">
+    <div class="content"><ng-content /></div>
+    <div class="actions"><ng-content select="[cardActions]" /></div>
+  </div>
+</div>

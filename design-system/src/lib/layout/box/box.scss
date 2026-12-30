@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #17211f);
+  border: 1px solid var(--color-border, #dce4df);
+  border-radius: var(--ds-radius-md, 0.75rem);
+  padding: var(--ds-space-6, 1.5rem);
+}
+:host([data-compact='true']) {
+  padding: var(--ds-space-3, 0.75rem);
+}
+:host([data-tone='mint']) {
+  background: var(--color-surface-accent, #e6f2ed);
+  border-color: transparent;
+}
+:host([data-tone='muted']) {
+  background: var(--color-background, #f7f7f3);
+}
+:host([data-tone='dark']) {
+  background: var(--ds-neutral-950, #17211f);
+  color: var(--ds-neutral-0, #fff);
+  border-color: transparent;
+}
+:host([data-dashed='true']) {
+  border: 1px dashed currentColor;
+}

@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -86,7 +87,10 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "design-system/tsconfig.lib.json"
+            "tsConfig": "design-system/tsconfig.lib.json",
+            "assets": [
+              { "glob": "*.scss", "input": "design-system/styles", "output": "styles" }
+            ]
           },
           "configurations": {
             "production": {},

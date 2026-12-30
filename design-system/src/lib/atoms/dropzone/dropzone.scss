@@ -1,0 +1,25 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  padding: 1.5rem 1rem;
+  border: 2px dashed var(--ds-green-600, #137a68);
+  background: var(--ds-mint-100, #e6f2ed);
+  color: var(--ds-neutral-950, #17211f);
+  border-radius: var(--ds-radius-md, 0.75rem);
+}
+:host::file-selector-button {
+  border: 0;
+  background: var(--ds-green-700, #0f6253);
+  color: white;
+  padding: 0.625rem;
+  border-radius: var(--ds-radius-sm, 0.5rem);
+  margin-inline-end: 0.75rem;
+  cursor: pointer;
+}
+:host(:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,44 @@
+@use '../../foundations/styles/control';
+@include control.focus;
+:host {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  box-sizing: border-box;
+  align-items: center;
+  margin: 0;
+  padding: 0.1875rem;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  vertical-align: middle;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  background: var(--ds-neutral-600, #46534e);
+}
+:host::before {
+  content: '';
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border-radius: 50%;
+  background: var(--ds-neutral-0, #fff);
+}
+:host(:checked) {
+  background: var(--ds-green-700, #0f6253);
+}
+:host(:checked)::before {
+  margin-inline-start: 1.25rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :host::before {
+    transition: margin-inline-start var(--ds-duration-fast, 0.16s) ease;
+  }
+}
+@media (forced-colors: active) {
+  :host {
+    appearance: auto;
+  }
+  :host::before {
+    content: none;
+  }
+}

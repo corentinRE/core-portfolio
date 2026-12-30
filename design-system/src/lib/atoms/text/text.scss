@@ -1,0 +1,38 @@
+:host {
+  font: 400 var(--ds-text-base, 1rem)/var(--ds-leading-relaxed, 1.7) var(--font-body, sans-serif);
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+:host([data-variant='title']),
+:host([data-variant='display']) {
+  font: 700 var(--ds-text-2xl, 1.5rem)/var(--ds-leading-tight, 1.15) var(--font-heading, sans-serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+:host([data-variant='display']) {
+  font-size: clamp(2rem, 4vw, var(--ds-text-4xl, 3rem));
+  letter-spacing: -0.05em;
+}
+:host([data-variant='lead']) {
+  font-size: var(--ds-text-lg, 1.125rem);
+  line-height: var(--ds-leading-normal, 1.5);
+}
+:host([data-variant='caption']) {
+  font-size: var(--ds-text-sm, 0.875rem);
+  line-height: 1.5;
+}
+:host([data-variant='label']),
+:host([data-variant='code']) {
+  font: 400 var(--ds-text-sm, 0.875rem)/1.5 var(--font-code, monospace);
+}
+:host([data-variant='label']) {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--ds-text-xs, 0.75rem);
+}
+:host([data-tone='muted']) {
+  color: var(--color-text-muted, #46534e);
+}
+:host([data-tone='accent']) {
+  color: var(--color-primary-hover, #0f6253);
+}

@@ -1,0 +1,47 @@
+<svg
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <circle cx="12" cy="12" r="10" />
+  @switch (tone()) {
+    @case ('success') {
+      <path d="m7.5 12 3 3 6-6" />
+    }
+    @case ('danger') {
+      <path d="M9 9l6 6m0-6-6 6" />
+    }
+    @case ('warning') {
+      <path d="M12 7v6m0 3v.2" />
+    }
+    @default {
+      <path d="M12 16v-5m0-3.5v-.2" />
+    }
+  }
+</svg>
+<div>
+  @if (heading()) {
+    <strong>{{ heading() }}</strong>
+  }
+  <ng-content />
+</div>
+@if (dismissible()) {
+  <button type="button" aria-label="Fermer le message" (click)="visible.set(false)">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      stroke="currentColor"
+      stroke-width="1.6"
+      aria-hidden="true"
+    >
+      <path d="M3 3l10 10M13 3 3 13" />
+    </svg>
+  </button>
+}

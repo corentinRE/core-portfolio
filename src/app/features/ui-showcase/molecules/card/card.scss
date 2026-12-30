@@ -1,0 +1,62 @@
+.heart,
+.details-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--color-text-muted);
+  padding: 0.5rem;
+}
+h4 {
+  font-family: var(--font-heading);
+  line-height: 1.13;
+  letter-spacing: -0.04em;
+  margin: 0;
+  font-size: 1.95rem;
+}
+svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.cover {
+  position: relative;
+}
+.heart {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #fffef4ef;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  justify-content: center;
+  color: var(--ink);
+}
+.heart[aria-pressed='true'] svg {
+  fill: #b72c42;
+  color: #b72c42;
+}
+.heart:hover {
+  background: white;
+}
+.details-link {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 600;
+}
+.details-link:hover {
+  text-decoration: underline;
+}
+strong {
+  font-weight: 550;
+  font-size: 0.875rem;
+}

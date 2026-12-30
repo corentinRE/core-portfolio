@@ -1,0 +1,30 @@
+<core-ui-box
+  ><core-ui-stack>
+    <core-ui-stack row gap=".5rem">
+      <core-ui-badge dot>En ligne</core-ui-badge
+      ><core-ui-badge tone="warning">En cours</core-ui-badge
+      ><core-ui-badge tone="danger">Erreur</core-ui-badge
+      ><core-ui-badge tone="neutral">Archivé</core-ui-badge
+      ><core-ui-badge tone="info">Nouveau</core-ui-badge>
+    </core-ui-stack>
+    <core-ui-divider />
+    <core-ui-stack row>
+      <core-ui-avatar size="sm" name="Corentin Remy" />
+      <core-ui-avatar name="Corentin Remy" />
+      <core-ui-avatar size="lg" name="Corentin Remy" />
+    </core-ui-stack>
+    <core-ui-divider />
+    <core-ui-stack row gap=".5rem">
+      @for (tag of ['Angular', 'TypeScript', 'Figma', 'Docker']; track tag) {
+        <core-ui-chip
+          [selected]="activeTags().includes(tag)"
+          (selectedChange)="toggleTag(tag, $event)"
+          >{{ tag }}</core-ui-chip
+        >
+      }
+    </core-ui-stack>
+    <core-ui-text variant="caption" tone="muted" aria-live="polite"
+      >Sélection · {{ activeTags().join(', ') || 'Aucune' }}</core-ui-text
+    >
+  </core-ui-stack></core-ui-box
+>

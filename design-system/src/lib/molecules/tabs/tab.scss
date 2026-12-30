@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  padding-block-start: var(--ds-space-4, 1rem);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--ds-green-600, #137a68);
+  outline-offset: 3px;
+  border-radius: var(--ds-radius-sm, 0.5rem);
+}

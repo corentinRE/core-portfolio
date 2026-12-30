@@ -1,64 +1,68 @@
-# CoreUi
+# CoRe UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+La bibliothèque Angular se trouve dans `design-system/`. Le portfolio et le catalogue de démonstration sont deux pages de la même application. Les deux utilisent les exports de `core-ui` définis dans `design-system/src/public-api.ts`.
 
-## Code scaffolding
+## Où ranger un composant ?
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Dossier sous `src/lib/` | Responsabilité | Exemples |
+| --- | --- | --- |
+| `foundations/` | Contrats internes, types et mixins partagés | `FIELD_CONTEXT`, `UiTone`, styles de contrôle et de message |
+| `atoms/` | Une action, une donnée ou un contrôle élémentaire | Button, avatar, badge, cases à cocher, puce, séparateur, sélecteur de fichier natif, saisie, progression, curseur, liste native, squelette, interrupteur, texte et zone multiligne |
+| `molecules/` | Éléments associés pour une fonction précise | Carte, panneau dépliable, liste filtrable, champ avec label et erreur, message, pagination, titre de section et onglets |
+| `organisms/` | Interactions coordonnées entre plusieurs parties | Boîte de dialogue, dépôt de fichiers avec validation, liste et retrait |
+| `layout/` | Dimensionnement et placement du contenu projeté | Container, Box, Grid et Stack |
 
-```bash
-ng generate component component-name
+Les primitives publiques sont dans `design-system/styles/_primitives.scss`. Le build les copie vers `dist/core-ui/styles/`. Le thème de marque, les polices et les rôles sémantiques restent dans l’application, en particulier `src/styles/themes/_core.scss`.
+
+**Exemple de composition.** L’atome UiInput gère la saisie native. La molécule UiDropdown utilise UiInput et lui ajoute une liste filtrable navigable au clavier. UiField fournit un contexte facultatif aux atomes pour relier chaque contrôle à son aide et à ses erreurs. Un atome peut ainsi rester autonome. UiFileDrop associe la zone de dépôt, la molécule UiNotice et une liste interne de fichiers. Le navigateur conserve les fichiers localement jusqu’à la prise en charge par l’application.
+
+## Dépendances
+
+- Les fondations sont indépendantes des composants. Les atomes et la mise en page utilisent les fondations.
+- Les molécules peuvent assembler les atomes et les composants de mise en page. Les organismes peuvent utiliser tous les niveaux précédents.
+- Dans la bibliothèque, importer directement la classe nécessaire par chemin relatif. Les applications passent par `core-ui`.
+- Les sections de la page d’accueil, leurs données métier et les exemples restent dans `src/app/features/`. La page `ui-showcase` compose le catalogue et les fondations. Les fichiers `home.html` et `ui-showcase.html` portent la mise en page des écrans.
+- `npm run check:atomic` vérifie les imports TypeScript et Sass entre niveaux ainsi que les imports internes depuis l’application.
+
+## Utilisation
+
+```ts
+import { Button, UiCard, UiField, UiInput, UiStack } from 'core-ui';
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Ajouter ces cinq classes dans les `imports` du composant Angular.
 
-```bash
-ng generate --help
+```html
+<core-ui-card variant="raised">
+  <core-ui-stack>
+    <h2>Mon projet</h2>
+    <core-ui-field label="Nom" hint="40 caractères maximum">
+      <input coreUiInput maxlength="40" />
+    </core-ui-field>
+  </core-ui-stack>
+  <button coreButton cardActions type="button">Enregistrer</button>
+</core-ui-card>
 ```
 
-## Building
+Les imports `Button` et `UiButton` désignent la même classe. Les deux attributs `coreButton` et `coreUiButton` sont conservés pour les écrans existants. Pour les nouveaux écrans, utiliser `Button` et `coreButton`.
 
-To build the library, run:
+## Ajouter ou modifier une démonstration
 
-```bash
-ng build core-ui
+1. Placer les sources et le test du composant dans son dossier. N’exporter que son API publique dans `src/public-api.ts`.
+2. Créer l’exemple sous `src/app/features/ui-showcase/<niveau>/` à la racine du dépôt. Les états de la carte, du formulaire et de la fenêtre d’aperçu sont partagés via `shared/demo-project.ts`, limité au catalogue.
+3. Référencer l’exemple dans `catalogue/examples.ts` avec son titre, ses mots-clés, ses imports et son extrait de code.
+4. Vérifier la recherche et la navigation au clavier sur `/dev/ui`.
+
+## Commandes depuis la racine du dépôt
+
+```sh
+npm install
+npm run check:atomic
+npm run build -- core-ui
+npm test -- core-ui --watch=false
+npm run build -- core-portfolio
+npm test -- core-portfolio --watch=false
+npm start
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
-
-### Publishing the Library
-
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-
-   ```bash
-   cd dist/core-ui
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Pour développer la bibliothèque en continu, lancer `npm run build -- core-ui --watch --configuration development` dans un second terminal. La configuration TypeScript de l’application résout `core-ui` vers `dist/core-ui`.

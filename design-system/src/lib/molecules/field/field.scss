@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+  color: var(--ds-neutral-950, #17211f);
+  line-height: var(--ds-leading-normal, 1.5);
+  overflow-wrap: anywhere;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2, 0.5rem);
+}
+label:has(> input:is([type='checkbox'], [type='radio'])) {
+  min-block-size: 2.75rem;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--ds-space-3, 0.75rem);
+  cursor: pointer;
+}
+label:has(> input:disabled) {
+  cursor: not-allowed;
+}
+.caption {
+  font-size: var(--ds-text-sm, 0.875rem);
+  font-weight: var(--ds-weight-semibold, 600);
+}
+.hint,
+.error {
+  display: block;
+  font-size: var(--ds-text-sm, 0.875rem);
+}
+.hint,
+.error:not(:empty) {
+  margin-block-start: var(--ds-space-1, 0.25rem);
+}
+.hint {
+  color: var(--ds-neutral-600, #46534e);
+}
+.error {
+  color: var(--ui-danger, #a52b23);
+}
